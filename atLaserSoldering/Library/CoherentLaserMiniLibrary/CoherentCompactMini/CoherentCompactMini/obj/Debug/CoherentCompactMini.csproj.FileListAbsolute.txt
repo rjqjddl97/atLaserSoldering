@@ -33,3 +33,8 @@ D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibra
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.csproj.CoreCompileInputs.cache
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.dll
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\bin\Debug\CoherentCompactMini.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\bin\Debug\CoherentCompactMini.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.csproj.CoreCompileInputs.cache
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\CoherentLaserMiniLibrary\CoherentCompactMini\CoherentCompactMini\obj\Debug\CoherentCompactMini.pdb

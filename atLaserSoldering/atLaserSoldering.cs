@@ -70,6 +70,8 @@ namespace atLaserSoldering
         int _frameCount;
         int _ImageVResolution;
         int _ImageHResolution;
+        float _fHScrollPos = 0f;
+        float _fVScrollPos = 0f;
 
         PointF _fptCropStart = new PointF();
         PointF _fptCropEnd = new PointF();
@@ -1015,8 +1017,7 @@ namespace atLaserSoldering
                             comboBoxEditCameraName.SelectedIndex = 0;
                             // System 파라미터를 Update한다.
                             //RecipeFileIO.WriteSystemFile(_systemParams, string.Format(@"{0}\{1}", SystemDirectoryParams.SystemFolderPath, SystemDirectoryParams.SystemFileName));
-                            //UpdateImageEvent += UpdateImageData;
-                            timerImageUpdate.Start();
+                            //UpdateImageEvent += UpdateImageData;                            
                             mLog.WriteLog(LogLevel.Info, LogClass.atLaser.ToString(), string.Format("카메라 연결 성공:{0}", liststrFriendlyNames[0]));
                             mLog.WriteLog(LogLevel.Info, LogClass.atLaser.ToString(),
                                 string.Format("노출 시간:{0}, 게인:{1}, 프레임비:{2}", textEditExposureTime.Text, textEditGain.Text, textEditFrameRatio.Text));
@@ -1048,8 +1049,6 @@ namespace atLaserSoldering
                     IsInitialized = true;
                     _isCameraOpen = true;
                     comboBoxEditCameraName.SelectedIndex = 0;
-
-                    timerImageUpdate.Start();
                     
                     // System 파라미터를 Update한다.
                     //RecipeFileIO.WriteSystemFile(_systemParams, string.Format(@"{0}\{1}", SystemDirectoryParams.SystemFolderPath, SystemDirectoryParams.SystemFileName));
@@ -1114,25 +1113,29 @@ namespace atLaserSoldering
                 }
 
                 GrabEndParam grabEnd = (GrabEndParam)sender as GrabEndParam;
-                //System.Drawing.Image sourceImage = _sourceImage;
+                
+                System.Drawing.Image sourceImage = null;
+                sourceImage = _sourceImage;
 
                 if (grabEnd != null)
                 {
-                    //if (_isContinuousShot)
-                    //{
-                    //    pictureEditSystemImage.Image = grabEnd.Image;
-                    //    _sourceImage = grabEnd.Image;
-                    //}
-                    //else
-                    //{
-                    //    pictureEditSystemImage.Image = grabEnd.Image;
-                        
-                    //}
-                    _sourceImage = grabEnd.Image;
-                    //ImageGrabbed?.Invoke(_sourceImage);
-                    //UpdateImageEvent.Invoke(grabEnd.Image);
-                    if ((grabEnd.WaitHandle != null) && (!_isContinuousShot)) 
-                        grabEnd.WaitHandle.Set();
+                    if (_isContinuousShot)
+                    {
+                        pictureEditSystemImage.Image = grabEnd.Image;
+                        _sourceImage = grabEnd.Image;
+                        //_sourceImage = Utils.Clone<Bitmap>(grabEnd.Image);
+                    }
+                    else
+                    {
+                        pictureEditSystemImage.Image = grabEnd.Image;
+                        _sourceImage = Utils.Clone<Bitmap>(grabEnd.Image);
+                        //_sourceImage = grabEnd.Image;
+                        ImageGrabbed.Invoke(_sourceImage);
+                        if ((grabEnd.WaitHandle != null) && (!_isContinuousShot))
+                            grabEnd.WaitHandle.Set();
+                    }
+                    //if ((grabEnd.WaitHandle != null) && (!_isContinuousShot)) 
+                    //    grabEnd.WaitHandle.Set();
 
                     _patternMatching = false;
                     _isOpticalMeasurement = false;
@@ -1141,12 +1144,11 @@ namespace atLaserSoldering
 
                 _isGrabbed = true;
 
-
-                //if (sourceImage != null)
-                //{
-                //    sourceImage.Dispose();
-                //    sourceImage = null;
-                //}
+                if (sourceImage != null)
+                {
+                    sourceImage.Dispose();
+                    sourceImage = null;
+                }
 
                 if (_isContinuousShot)
                 {
@@ -1346,12 +1348,12 @@ namespace atLaserSoldering
             bool IsInitialized = false;
             _isCameraInitialized = IsInitialized;
             
-            _Camera.OnCameraConnectionLost += new BaslerCamera.EventCameraConnectionLost(OnCameraConnectionLost);            
-            _Camera.OnCameraConnectionOpen += new BaslerCamera.EventCameraConnectionOpen(OnCameraConnectionOpen);            
-            _Camera.OnCameraImageGrab += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrab);            
-            _Camera.OnCameraClose += new BaslerCamera.EventCameraClose(OnCameraClose);            
-            _Camera.OnCameraImageGrabStart += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrabStart);            
-            _Camera.OnCameraImageGrabEnd += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrabEnd);
+            //_Camera.OnCameraConnectionLost += new BaslerCamera.EventCameraConnectionLost(OnCameraConnectionLost);            
+            //_Camera.OnCameraConnectionOpen += new BaslerCamera.EventCameraConnectionOpen(OnCameraConnectionOpen);            
+            //_Camera.OnCameraImageGrab += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrab);            
+            //_Camera.OnCameraClose += new BaslerCamera.EventCameraClose(OnCameraClose);            
+            //_Camera.OnCameraImageGrabStart += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrabStart);            
+            //_Camera.OnCameraImageGrabEnd += new BaslerCamera.EventCameraImageGrab(OnCameraImageGrabEnd);
 
             // 카메라 라이브러리 로그 연결
             _Camera._log.WriteLogViewer += new Log.EventWriteLogViewer(LogUpdated);
@@ -1396,8 +1398,7 @@ namespace atLaserSoldering
                     _isCameraOpen = true;
                     comboBoxEditCameraName.SelectedIndex = 0;
                     // System 파라미터를 Update한다.
-                    //UpdateImageEvent += UpdateImageData;
-                    timerImageUpdate.Start();
+                    //UpdateImageEvent += UpdateImageData;                    
                     //RecipeFileIO.WriteSystemFile(_systemParams, string.Format(@"{0}\{1}", SystemDirectoryParams.SystemFolderPath, SystemDirectoryParams.SystemFileName));
 
                     mLog.WriteLog(LogLevel.Info, LogClass.atLaser.ToString(), string.Format("카메라 연결 성공:{0}", liststrFriendlyNames[0]));
@@ -1571,8 +1572,7 @@ namespace atLaserSoldering
             motionControl.UpdateTimer.Stop();
             remoteIOControl.UpdateTimer.Stop();
             laserSolderingControl.UpdateTimer.Stop();
-            timerCurrentTime.Stop();
-            timerImageUpdate.Stop();
+            timerCurrentTime.Stop();            
             timerChartUpdate.Stop();
             mLog.WriteLog(LogLevel.Info, LogClass.atLaser.ToString(), "프로그램 종료.");
         }
@@ -1601,9 +1601,11 @@ namespace atLaserSoldering
                 Matrix matrix = new Matrix();
                 matrix.Scale(fScale, fScale);
                 matrix.Translate(-fHScroll / fScale, -fVScroll / fScale);
-
-                gp.Transform = matrix;
                 
+                gp.Transform = matrix;
+
+                _fHScrollPos = pictureEditSystemImage.HScrollBar.Value;
+                _fVScrollPos = pictureEditSystemImage.VScrollBar.Value;
                 // 중심선 그리기
                 if (_isShowCenterMark)
                 {
@@ -1827,13 +1829,6 @@ namespace atLaserSoldering
             {
                 ;
             }
-        }
-
-        private void timerImageUpdate_Tick(object sender, EventArgs e)
-        {
-            pictureEditSystemImage.Image = _sourceImage;
-            pictureEditSystemImage.Refresh();
-            GC.Collect();
         }
         private void SetCameraExposureTime(CameraParameters cameraParam)
         {
@@ -2904,6 +2899,19 @@ namespace atLaserSoldering
                 }
             }
             catch (Exception ex)
+            {
+                ;
+            }
+        }
+
+        private void pictureEditSystemImage_ImageChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                pictureEditSystemImage.HScrollBar.Value = Convert.ToInt32(_fHScrollPos);
+                pictureEditSystemImage.VScrollBar.Value = Convert.ToInt32(_fVScrollPos);
+            }
+            catch (Exception)
             {
                 ;
             }

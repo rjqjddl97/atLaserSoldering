@@ -21,3 +21,8 @@ D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\Pyrosp
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.csproj.CoreCompileInputs.cache
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.dll
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\bin\Debug\PyrospotLibrary.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\bin\Debug\PyrospotLibrary.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.csproj.CoreCompileInputs.cache
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\PyrospotLibrary\PyrospotLibrary\obj\Debug\PyrospotLibrary.pdb

@@ -181,3 +181,12 @@ D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\L
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.csproj.CopyComplete
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.dll
 D:\Work\Project\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\bin\Debug\NLog.config
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\bin\Debug\NLog.xsd
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\bin\Debug\LogLibrary.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\bin\Debug\LogLibrary.pdb
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.csprojAssemblyReference.cache
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.csproj.CoreCompileInputs.cache
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.csproj.CopyComplete
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.dll
+D:\Work\Visual_C++\2026\atLaserSoldering\atLaserSoldering\Library\LogLibrary\obj\Debug\LogLibrary.pdb
